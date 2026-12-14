@@ -1,8 +1,20 @@
 "use client";
 
+import { Interval } from "@/types/Interval";
 import * as Accordion from "@radix-ui/react-accordion";
+import { useState } from "react";
 
 const SearchAccordion = () => {
+  const [formData, setFormData] = useState<{
+    stockTicker: string;
+    interval: Interval;
+  }>({ stockTicker: "", interval: Interval.DAY });
+
+  const searchStock = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    console.log("Searching for stock:", formData.stockTicker, "with interval:", formData.interval);
+  }
+
   return (
     <Accordion.Root
       type="single"
@@ -44,29 +56,32 @@ const SearchAccordion = () => {
               id="stock-ticker"
               name="stock-ticker"
               type="text"
+              value={formData.stockTicker}
+              onChange={(e) => setFormData({ ...formData, stockTicker: e.target.value })}
               placeholder="Stock Ticker"
               className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-white placeholder:text-zinc-500 focus:border-zinc-700 focus:outline-none"
             />
             <label
-              htmlFor="time-range"
+              htmlFor="interval"
               className="text-sm font-medium text-zinc-300"
             >
-              Time range
+              Interval
             </label>
             <select
-              id="time-range"
-              name="range"
-              defaultValue="1d"
+              id="interval"
+              name="interval"
+              value={formData.interval}
+              onChange={(e) => setFormData({ ...formData, interval: e.target.value as Interval })}
               className="rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-white focus:border-zinc-700 focus:outline-none"
             >
-              <option value="1d">1d</option>
-              <option value="1w">1w</option>
-              <option value="1m">1m</option>
-              <option value="1year">1year</option>
+              <option value={Interval.DAY}>{Interval.DAY}</option>
+              <option value={Interval.WEEK}>{Interval.WEEK}</option>
+              <option value={Interval.MONTH}>{Interval.MONTH}</option>
+              <option value={Interval.YEAR}>{Interval.YEAR}</option>
             </select>
             <button
-              className="rounded-lg bg-zinc-700 px-5 py-2.5 font-medium text-white transition-colors hover:bg-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
-            >
+            onClick={e => searchStock(e)}
+            className="rounded-lg bg-zinc-700 px-5 py-2.5 font-medium text-white transition-colors hover:bg-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400">
               Search
             </button>
           </form>
