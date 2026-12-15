@@ -4,16 +4,25 @@ import { Interval } from "@/types/Interval";
 import * as Accordion from "@radix-ui/react-accordion";
 import { useState } from "react";
 
-const SearchAccordion = () => {
-  const [formData, setFormData] = useState<{
-    stockTicker: string;
-    interval: Interval;
-  }>({ stockTicker: "", interval: Interval.DAY });
+export interface StockFormData {
+  stockTicker: string;
+  interval: Interval;
+}
 
-  const searchStock = (e: React.MouseEvent<HTMLButtonElement>) => {
+const SearchAccordion = ({
+  onSubmit,
+}: {
+  onSubmit: (data: StockFormData) => void;
+}) => {
+  const [formData, setFormData] = useState<StockFormData>({
+    stockTicker: "",
+    interval: Interval.DAY,
+  });
+
+  const searchStock = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Searching for stock:", formData.stockTicker, "with interval:", formData.interval);
-  }
+    onSubmit(formData);
+  };
 
   return (
     <Accordion.Root
@@ -45,7 +54,7 @@ const SearchAccordion = () => {
           </Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Content className="border-t border-zinc-800 px-5 py-5">
-          <form className="flex flex-col gap-3">
+          <form className="flex flex-col gap-3" onSubmit={searchStock}>
             <label
               htmlFor="stock-ticker"
               className="text-sm font-medium text-zinc-300"
@@ -57,7 +66,9 @@ const SearchAccordion = () => {
               name="stock-ticker"
               type="text"
               value={formData.stockTicker}
-              onChange={(e) => setFormData({ ...formData, stockTicker: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, stockTicker: e.target.value })
+              }
               placeholder="Stock Ticker"
               className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-white placeholder:text-zinc-500 focus:border-zinc-700 focus:outline-none"
             />
@@ -71,7 +82,12 @@ const SearchAccordion = () => {
               id="interval"
               name="interval"
               value={formData.interval}
-              onChange={(e) => setFormData({ ...formData, interval: e.target.value as Interval })}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  interval: e.target.value as Interval,
+                })
+              }
               className="rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-white focus:border-zinc-700 focus:outline-none"
             >
               <option value={Interval.DAY}>{Interval.DAY}</option>
@@ -80,8 +96,9 @@ const SearchAccordion = () => {
               <option value={Interval.YEAR}>{Interval.YEAR}</option>
             </select>
             <button
-            onClick={e => searchStock(e)}
-            className="rounded-lg bg-zinc-700 px-5 py-2.5 font-medium text-white transition-colors hover:bg-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400">
+              type="submit"
+              className="rounded-lg bg-zinc-700 px-5 py-2.5 font-medium text-white transition-colors hover:bg-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
+            >
               Search
             </button>
           </form>
