@@ -1,26 +1,30 @@
-import { twelveDataApiService } from "@/app/server/services/twelveDataApiService";
-import { Interval } from "@/types/Interval";
+import { TimeFrame } from "@/types/timeFrame";
 import { NextRequest, NextResponse } from "next/server";
 
 export const GET = async (request: NextRequest) => {
   const { searchParams } = new URL(request.url);
   const ticker = searchParams.get("ticker");
-  const interval = searchParams.get("interval");
+  const timeframe = searchParams.get("timeframe");
 
-  if (!interval || !ticker) {
+  if (!timeframe || !ticker) {
     return NextResponse.json(
       {
-        message: "The ticker and interval are required",
+        message: "The ticker and timeframe are required",
       },
       { status: 400 },
     );
   }
 
-//   const candles = await twelveDataApiService.fetchTimeSeries(ticker, interval as Interval);
+  if (!Object.values(TimeFrame).some((value) => value === timeframe)) {
+    return NextResponse.json(
+      { message: "The timeframe is invalid" },
+      { status: 400 },
+    );
+  }
 
   return NextResponse.json(
     {
-      message: `Hello from the stocks API! ticker:${ticker} interval:${interval}`,
+      message: `Hello from the stocks API! ticker:${ticker} timeframe:${timeframe}`,
     },
     { status: 200 },
   );

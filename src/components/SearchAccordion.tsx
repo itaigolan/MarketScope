@@ -1,12 +1,12 @@
 "use client";
 
-import { Interval } from "@/types/Interval";
+import { TimeFrame } from "@/types/timeFrame";
 import * as Accordion from "@radix-ui/react-accordion";
 import { useState } from "react";
 
 export interface StockFormData {
   stockTicker: string;
-  interval: Interval;
+  timeFrame: TimeFrame;
 }
 
 const SearchAccordion = ({
@@ -16,7 +16,7 @@ const SearchAccordion = ({
 }) => {
   const [formData, setFormData] = useState<StockFormData>({
     stockTicker: "",
-    interval: Interval.DAY,
+    timeFrame: TimeFrame.ONE_MONTH,
   });
 
   const searchStock = (e: React.FormEvent<HTMLFormElement>) => {
@@ -74,27 +74,28 @@ const SearchAccordion = ({
               className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-white placeholder:text-zinc-500 focus:border-zinc-700 focus:outline-none"
             />
             <label
-              htmlFor="interval"
+              htmlFor="time-frame"
               className="text-sm font-medium text-zinc-300"
             >
-              Interval
+              Timeframe
             </label>
             <select
-              id="interval"
-              name="interval"
-              value={formData.interval}
+              id="time-frame"
+              name="timeFrame"
+              value={formData.timeFrame}
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  interval: e.target.value as Interval,
+                  timeFrame: e.target.value as TimeFrame,
                 })
               }
               className="rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-white focus:border-zinc-700 focus:outline-none"
             >
-              <option value={Interval.DAY}>{Interval.DAY}</option>
-              <option value={Interval.WEEK}>{Interval.WEEK}</option>
-              <option value={Interval.MONTH}>{Interval.MONTH}</option>
-              <option value={Interval.YEAR}>{Interval.YEAR}</option>
+              {Object.values(TimeFrame).map((timeFrame) => (
+                <option key={timeFrame} value={timeFrame}>
+                  {timeFrame}
+                </option>
+              ))}
             </select>
             <button
               type="submit"

@@ -7,13 +7,13 @@ export default function Main() {
     console.log(
       "Searching for stock:",
       formData.stockTicker,
-      "with interval:",
-      formData.interval,
+      "with timeframe:",
+      formData.timeFrame,
     );
 
     const params = new URLSearchParams({
       ticker: formData.stockTicker,
-      interval: formData.interval,
+      timeframe: formData.timeFrame,
     });
 
     const response = await fetch(`/api/stocks?${params}`);
