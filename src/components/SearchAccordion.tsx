@@ -65,6 +65,7 @@ const SearchAccordion = ({
               id="stock-ticker"
               name="stock-ticker"
               type="text"
+              required
               value={formData.stockTicker}
               onChange={(e) =>
                 setFormData({ ...formData, stockTicker: e.target.value })
