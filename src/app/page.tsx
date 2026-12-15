@@ -3,13 +3,24 @@
 import SearchAccordion, { StockFormData } from "@/components/SearchAccordion";
 
 export default function Main() {
-  const queryStock = (data: StockFormData) => {
+  const queryStock = async (formData: StockFormData) => {
     console.log(
       "Searching for stock:",
-      data.stockTicker,
+      formData.stockTicker,
       "with interval:",
-      data.interval,
+      formData.interval,
     );
+
+    const params = new URLSearchParams({
+      ticker: formData.stockTicker,
+      interval: formData.interval,
+    });
+
+    const response = await fetch(`/api/stocks?${params}`);
+
+    const jsonData = await response.json();
+
+    console.log(jsonData)
   };
 
   return (
