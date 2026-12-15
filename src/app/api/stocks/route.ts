@@ -1,3 +1,4 @@
+import { twelveDataApiService } from "@/app/server/services/twelveDataApiService";
 import { TimeFrame } from "@/types/timeFrame";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -22,10 +23,25 @@ export const GET = async (request: NextRequest) => {
     );
   }
 
-  return NextResponse.json(
-    {
-      message: `Hello from the stocks API! ticker:${ticker} timeframe:${timeframe}`,
-    },
-    { status: 200 },
-  );
+  try {
+    const candles = await twelveDataApiService.fetchTimeSeries(
+      ticker,
+      timeframe as TimeFrame,
+    );
+
+    return NextResponse.json(
+      {
+        candles,
+      },
+      { status: 200 },
+    );
+  } catch (error) {
+    return NextResponse.json(
+      {
+        message: "Error fetching data from Twelve Data API",
+        error: (error as Error).message,
+      },
+      { status: 500 },
+    );
+  }
 };
