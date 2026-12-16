@@ -30,11 +30,7 @@ export default function Main() {
     if (!response.ok) {
       setErrorMessage(jsonData.message);
     } else {
-      setStockData({
-        candles: jsonData.candles,
-        tickerSymbol: formData.stockTicker,
-        timeframe: formData.timeFrame,
-      });
+      setStockData(jsonData.stockData);
     }
   };
 
@@ -47,11 +43,7 @@ export default function Main() {
       {errorMessage && <div className="mt-4 text-red-500">{errorMessage}</div>}
 
       {stockData && stockData.candles.length > 0 && (
-        <StockChart
-          tickerSymbol={stockData.tickerSymbol}
-          timeFrame={stockData.timeframe}
-          candleData={stockData.candles}
-        />
+        <StockChart stockData={stockData} />
       )}
     </main>
   );

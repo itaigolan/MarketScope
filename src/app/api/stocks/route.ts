@@ -1,8 +1,9 @@
 import { twelveDataApiService } from "@/app/server/services/twelveDataApiService";
 import { TimeFrame } from "@/types/timeFrame";
+import { calculateStockStatistics } from "@/util/calculateStockStatistics";
 import { NextRequest, NextResponse } from "next/server";
 
-export const GET = async (request: NextRequest) => {
+export const GET = async (request: NextRequest): Promise<NextResponse> => {
   const { searchParams } = new URL(request.url);
   const ticker = searchParams.get("ticker");
   const timeframe = searchParams.get("timeframe");
@@ -29,9 +30,23 @@ export const GET = async (request: NextRequest) => {
       timeframe as TimeFrame,
     );
 
+    if (candles.length === 0) {
+      return NextResponse.json(
+        {
+          message: "No data found for the given ticker and timeframe",
+        },
+        { status: 404 },
+      );
+    }
+
     return NextResponse.json(
       {
-        candles,
+        stockData: {
+          candles,
+          tickerSymbol: ticker,
+          timeframe: timeframe,
+          stockStatistics: calculateStockStatistics(candles),
+        },
       },
       { status: 200 },
     );
