@@ -54,7 +54,7 @@ export const twelveDataApiService = {
       symbol,
       start_date: formatDateTime(getStartDate(endDate, timeFrame)),
       end_date: formatDateTime(endDate),
-      interval: '1day',
+      interval: "1day",
       timezone: "UTC",
       apikey: API_KEY,
     });
@@ -81,6 +81,8 @@ export const twelveDataApiService = {
       throw new Error(`No market data returned for ${symbol}`);
     }
 
-    return data.values.map(normalizeValue);
+    return data.values
+      .map(normalizeValue)
+      .sort((a, b) => a.datetime.localeCompare(b.datetime));
   },
 };
