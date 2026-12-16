@@ -29,6 +29,8 @@ export const GET = async (request: NextRequest) => {
       timeframe as TimeFrame,
     );
 
+    candles.sort((a, b) => a.datetime.localeCompare(b.datetime));
+
     return NextResponse.json(
       {
         candles,
