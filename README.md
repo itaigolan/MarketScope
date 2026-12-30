@@ -1,12 +1,12 @@
 # MarketScope
 
-A web application for exploring and visualizing stock market information.
+A web application for exploring stock market data and visualizing historical stock prices.
 
 ## Features
 
-- Browse stock market information.
-- View financial data through interactive charts.
-- Explore data using a web-based interface.
+- Look up stock market information.
+- Explore historical price data.
+- Visualize stock prices through interactive charts.
 
 ## Technologies
 
@@ -15,6 +15,7 @@ A web application for exploring and visualizing stock market information.
 - React
 - Recharts
 - Tailwind CSS
+- Twelve Data API
 
 ## Getting Started
 
@@ -22,6 +23,7 @@ A web application for exploring and visualizing stock market information.
 
 - Node.js
 - npm
+- A Twelve Data API key
 
 ### Installation
 
@@ -32,23 +34,29 @@ A web application for exploring and visualizing stock market information.
    npm install
    ```
 
-3. Start the development server:
+3. Configure the required Twelve Data API key in `.env.local`:
+
+   ```env
+   TWELVE_DATA_API_KEY=your_api_key
+   ```
+
+4. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000).
+5. Open `http://localhost:3000` in your browser.
 
 ## Development
 
-To create a production build:
+Create a production build:
 
 ```bash
 npm run build
 ```
 
-To run the production build:
+Start the production server:
 
 ```bash
 npm start
